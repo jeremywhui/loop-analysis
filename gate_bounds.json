@@ -1,0 +1,14 @@
+{
+  "src/nvidia/src/kernel/gpu/gsp/message_queue_cpu.c:617:25": {
+    "max_ok": 16,
+    "why": "staging area pCmdQueueElement is GSP_MSG_QUEUE_ELEMENT_SIZE_MAX = 16 x RM_PAGE_SIZE (message_queue_cpu.c:143-145, message_queue_priv.h:92); copying element i needs i < 16"
+  },
+  "src/nvidia/src/kernel/gpu/gsp/message_queue_cpu.c:666:37": {
+    "max_ok": 65536,
+    "why": "_checkSum32 reads pCmdQueueElement, a GSP_MSG_QUEUE_ELEMENT_SIZE_MAX (16 x 4096 = 65536 byte) staging buffer"
+  },
+  "src/nvidia/src/kernel/gpu/gsp/message_queue_cpu.c:670:37": {
+    "max_ok": 65536,
+    "why": "_checkSum32 reads pCmdQueueElement, a GSP_MSG_QUEUE_ELEMENT_SIZE_MAX (16 x 4096 = 65536 byte) staging buffer"
+  }
+}
