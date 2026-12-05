@@ -1,0 +1,1568 @@
+{
+ "structs": {
+  "msgqMetadata": {
+   "size": 232,
+   "loc": "src/common/shared/msgq/inc/msgq/msgq_priv.h:69",
+   "fields": [
+    {
+     "name": "pOurTxHdr",
+     "offset": 0,
+     "size": 8,
+     "type": "msgqTxHeader *",
+     "nested": null,
+     "loc": "src/common/shared/msgq/inc/msgq/msgq_priv.h:71"
+    },
+    {
+     "name": "pTheirTxHdr",
+     "offset": 8,
+     "size": 8,
+     "type": "const volatile msgqTxHeader *",
+     "nested": null,
+     "loc": "src/common/shared/msgq/inc/msgq/msgq_priv.h:72"
+    },
+    {
+     "name": "pOurRxHdr",
+     "offset": 16,
+     "size": 8,
+     "type": "msgqRxHeader *",
+     "nested": null,
+     "loc": "src/common/shared/msgq/inc/msgq/msgq_priv.h:73"
+    },
+    {
+     "name": "pTheirRxHdr",
+     "offset": 24,
+     "size": 8,
+     "type": "msgqRxHeader *",
+     "nested": null,
+     "loc": "src/common/shared/msgq/inc/msgq/msgq_priv.h:74"
+    },
+    {
+     "name": "pOurEntries",
+     "offset": 32,
+     "size": 8,
+     "type": "NvU8 *",
+     "nested": null,
+     "loc": "src/common/shared/msgq/inc/msgq/msgq_priv.h:76"
+    },
+    {
+     "name": "pTheirEntries",
+     "offset": 40,
+     "size": 8,
+     "type": "const NvU8 *",
+     "nested": null,
+     "loc": "src/common/shared/msgq/inc/msgq/msgq_priv.h:77"
+    },
+    {
+     "name": "pReadIncoming",
+     "offset": 48,
+     "size": 8,
+     "type": "const volatile NvU32 *",
+     "nested": null,
+     "loc": "src/common/shared/msgq/inc/msgq/msgq_priv.h:80"
+    },
+    {
+     "name": "pWriteIncoming",
+     "offset": 56,
+     "size": 8,
+     "type": "const volatile NvU32 *",
+     "nested": null,
+     "loc": "src/common/shared/msgq/inc/msgq/msgq_priv.h:81"
+    },
+    {
+     "name": "pReadOutgoing",
+     "offset": 64,
+     "size": 8,
+     "type": "NvU32 *",
+     "nested": null,
+     "loc": "src/common/shared/msgq/inc/msgq/msgq_priv.h:82"
+    },
+    {
+     "name": "pWriteOutgoing",
+     "offset": 72,
+     "size": 8,
+     "type": "NvU32 *",
+     "nested": null,
+     "loc": "src/common/shared/msgq/inc/msgq/msgq_priv.h:83"
+    },
+    {
+     "name": "tx",
+     "offset": 80,
+     "size": 32,
+     "type": "msgqTxHeader",
+     "nested": "msgqTxHeader",
+     "loc": "src/common/shared/msgq/inc/msgq/msgq_priv.h:86"
+    },
+    {
+     "name": "txReadPtr",
+     "offset": 112,
+     "size": 4,
+     "type": "NvU32",
+     "nested": null,
+     "loc": "src/common/shared/msgq/inc/msgq/msgq_priv.h:87"
+    },
+    {
+     "name": "txFree",
+     "offset": 116,
+     "size": 4,
+     "type": "NvU32",
+     "nested": null,
+     "loc": "src/common/shared/msgq/inc/msgq/msgq_priv.h:88"
+    },
+    {
+     "name": "txLinked",
+     "offset": 120,
+     "size": 1,
+     "type": "NvBool",
+     "nested": null,
+     "loc": "src/common/shared/msgq/inc/msgq/msgq_priv.h:89"
+    },
+    {
+     "name": "rx",
+     "offset": 124,
+     "size": 32,
+     "type": "msgqTxHeader",
+     "nested": "msgqTxHeader",
+     "loc": "src/common/shared/msgq/inc/msgq/msgq_priv.h:92"
+    },
+    {
+     "name": "rxReadPtr",
+     "offset": 156,
+     "size": 4,
+     "type": "NvU32",
+     "nested": null,
+     "loc": "src/common/shared/msgq/inc/msgq/msgq_priv.h:93"
+    },
+    {
+     "name": "rxAvail",
+     "offset": 160,
+     "size": 4,
+     "type": "NvU32",
+     "nested": null,
+     "loc": "src/common/shared/msgq/inc/msgq/msgq_priv.h:94"
+    },
+    {
+     "name": "rxLinked",
+     "offset": 164,
+     "size": 1,
+     "type": "NvBool",
+     "nested": null,
+     "loc": "src/common/shared/msgq/inc/msgq/msgq_priv.h:95"
+    },
+    {
+     "name": "rxSwapped",
+     "offset": 165,
+     "size": 1,
+     "type": "NvBool",
+     "nested": null,
+     "loc": "src/common/shared/msgq/inc/msgq/msgq_priv.h:98"
+    },
+    {
+     "name": "fcnNotify",
+     "offset": 168,
+     "size": 8,
+     "type": "msgqFcnNotifyRemote",
+     "nested": null,
+     "loc": "src/common/shared/msgq/inc/msgq/msgq_priv.h:101"
+    },
+    {
+     "name": "fcnNotifyArg",
+     "offset": 176,
+     "size": 8,
+     "type": "void *",
+     "nested": null,
+     "loc": "src/common/shared/msgq/inc/msgq/msgq_priv.h:102"
+    },
+    {
+     "name": "fcnBackendRw",
+     "offset": 184,
+     "size": 8,
+     "type": "msgqFcnBackendRw",
+     "nested": null,
+     "loc": "src/common/shared/msgq/inc/msgq/msgq_priv.h:103"
+    },
+    {
+     "name": "fcnBackendRwArg",
+     "offset": 192,
+     "size": 8,
+     "type": "void *",
+     "nested": null,
+     "loc": "src/common/shared/msgq/inc/msgq/msgq_priv.h:104"
+    },
+    {
+     "name": "fcnInvalidate",
+     "offset": 200,
+     "size": 8,
+     "type": "msgqFcnCacheOp",
+     "nested": null,
+     "loc": "src/common/shared/msgq/inc/msgq/msgq_priv.h:105"
+    },
+    {
+     "name": "fcnFlush",
+     "offset": 208,
+     "size": 8,
+     "type": "msgqFcnCacheOp",
+     "nested": null,
+     "loc": "src/common/shared/msgq/inc/msgq/msgq_priv.h:106"
+    },
+    {
+     "name": "fcnZero",
+     "offset": 216,
+     "size": 8,
+     "type": "msgqFcnCacheOp",
+     "nested": null,
+     "loc": "src/common/shared/msgq/inc/msgq/msgq_priv.h:107"
+    },
+    {
+     "name": "fcnBarrier",
+     "offset": 224,
+     "size": 8,
+     "type": "msgqFcnBarrier",
+     "nested": null,
+     "loc": "src/common/shared/msgq/inc/msgq/msgq_priv.h:108"
+    }
+   ],
+   "aliases": []
+  },
+  "msgqRxHeader": {
+   "size": 4,
+   "loc": "src/common/shared/msgq/inc/msgq/msgq_priv.h:63",
+   "fields": [
+    {
+     "name": "readPtr",
+     "offset": 0,
+     "size": 4,
+     "type": "NvU32",
+     "nested": null,
+     "loc": "src/common/shared/msgq/inc/msgq/msgq_priv.h:64"
+    }
+   ],
+   "aliases": []
+  },
+  "msgqTxHeader": {
+   "size": 32,
+   "loc": "src/common/shared/msgq/inc/msgq/msgq_priv.h:50",
+   "fields": [
+    {
+     "name": "version",
+     "offset": 0,
+     "size": 4,
+     "type": "NvU32",
+     "nested": null,
+     "loc": "src/common/shared/msgq/inc/msgq/msgq_priv.h:51"
+    },
+    {
+     "name": "size",
+     "offset": 4,
+     "size": 4,
+     "type": "NvU32",
+     "nested": null,
+     "loc": "src/common/shared/msgq/inc/msgq/msgq_priv.h:52"
+    },
+    {
+     "name": "msgSize",
+     "offset": 8,
+     "size": 4,
+     "type": "NvU32",
+     "nested": null,
+     "loc": "src/common/shared/msgq/inc/msgq/msgq_priv.h:53"
+    },
+    {
+     "name": "msgCount",
+     "offset": 12,
+     "size": 4,
+     "type": "NvU32",
+     "nested": null,
+     "loc": "src/common/shared/msgq/inc/msgq/msgq_priv.h:54"
+    },
+    {
+     "name": "writePtr",
+     "offset": 16,
+     "size": 4,
+     "type": "NvU32",
+     "nested": null,
+     "loc": "src/common/shared/msgq/inc/msgq/msgq_priv.h:55"
+    },
+    {
+     "name": "flags",
+     "offset": 20,
+     "size": 4,
+     "type": "NvU32",
+     "nested": null,
+     "loc": "src/common/shared/msgq/inc/msgq/msgq_priv.h:56"
+    },
+    {
+     "name": "rxHdrOff",
+     "offset": 24,
+     "size": 4,
+     "type": "NvU32",
+     "nested": null,
+     "loc": "src/common/shared/msgq/inc/msgq/msgq_priv.h:57"
+    },
+    {
+     "name": "entryOff",
+     "offset": 28,
+     "size": 4,
+     "type": "NvU32",
+     "nested": null,
+     "loc": "src/common/shared/msgq/inc/msgq/msgq_priv.h:58"
+    }
+   ],
+   "aliases": []
+  },
+  "MESSAGE_QUEUE_INFO": {
+   "size": 88,
+   "loc": "src/nvidia/inc/kernel/gpu/gsp/message_queue_priv.h:53",
+   "fields": [
+    {
+     "name": "commandQueueSize",
+     "offset": 0,
+     "size": 8,
+     "type": "NvLength",
+     "nested": null,
+     "loc": "src/nvidia/inc/kernel/gpu/gsp/message_queue_priv.h:56"
+    },
+    {
+     "name": "statusQueueSize",
+     "offset": 8,
+     "size": 8,
+     "type": "NvLength",
+     "nested": null,
+     "loc": "src/nvidia/inc/kernel/gpu/gsp/message_queue_priv.h:57"
+    },
+    {
+     "name": "pCommandQueue",
+     "offset": 16,
+     "size": 8,
+     "type": "void *",
+     "nested": null,
+     "loc": "src/nvidia/inc/kernel/gpu/gsp/message_queue_priv.h:60"
+    },
+    {
+     "name": "pStatusQueue",
+     "offset": 24,
+     "size": 8,
+     "type": "void *",
+     "nested": null,
+     "loc": "src/nvidia/inc/kernel/gpu/gsp/message_queue_priv.h:61"
+    },
+    {
+     "name": "pRpcMsgBuf",
+     "offset": 32,
+     "size": 8,
+     "type": "rpc_message_header_v *",
+     "nested": null,
+     "loc": "src/nvidia/inc/kernel/gpu/gsp/message_queue_priv.h:62"
+    },
+    {
+     "name": "pWorkArea",
+     "offset": 40,
+     "size": 8,
+     "type": "void *",
+     "nested": null,
+     "loc": "src/nvidia/inc/kernel/gpu/gsp/message_queue_priv.h:65"
+    },
+    {
+     "name": "pCmdQueueElement",
+     "offset": 48,
+     "size": 8,
+     "type": "GSP_MSG_QUEUE_ELEMENT *",
+     "nested": null,
+     "loc": "src/nvidia/inc/kernel/gpu/gsp/message_queue_priv.h:66"
+    },
+    {
+     "name": "pMetaData",
+     "offset": 56,
+     "size": 8,
+     "type": "void *",
+     "nested": null,
+     "loc": "src/nvidia/inc/kernel/gpu/gsp/message_queue_priv.h:67"
+    },
+    {
+     "name": "hQueue",
+     "offset": 64,
+     "size": 8,
+     "type": "msgqHandle",
+     "nested": null,
+     "loc": "src/nvidia/inc/kernel/gpu/gsp/message_queue_priv.h:68"
+    },
+    {
+     "name": "txSeqNum",
+     "offset": 72,
+     "size": 4,
+     "type": "NvU32",
+     "nested": null,
+     "loc": "src/nvidia/inc/kernel/gpu/gsp/message_queue_priv.h:69"
+    },
+    {
+     "name": "rxSeqNum",
+     "offset": 76,
+     "size": 4,
+     "type": "NvU32",
+     "nested": null,
+     "loc": "src/nvidia/inc/kernel/gpu/gsp/message_queue_priv.h:70"
+    },
+    {
+     "name": "txBufferFull",
+     "offset": 80,
+     "size": 4,
+     "type": "NvU32",
+     "nested": null,
+     "loc": "src/nvidia/inc/kernel/gpu/gsp/message_queue_priv.h:71"
+    },
+    {
+     "name": "queueIdx",
+     "offset": 84,
+     "size": 4,
+     "type": "NvU32",
+     "nested": null,
+     "loc": "src/nvidia/inc/kernel/gpu/gsp/message_queue_priv.h:72"
+    }
+   ],
+   "aliases": [
+    "_message_queue_info"
+   ]
+  },
+  "_message_queue_info": {
+   "size": 88,
+   "loc": "src/nvidia/inc/kernel/gpu/gsp/message_queue_priv.h:53",
+   "fields": [
+    {
+     "name": "commandQueueSize",
+     "offset": 0,
+     "size": 8,
+     "type": "NvLength",
+     "nested": null,
+     "loc": "src/nvidia/inc/kernel/gpu/gsp/message_queue_priv.h:56"
+    },
+    {
+     "name": "statusQueueSize",
+     "offset": 8,
+     "size": 8,
+     "type": "NvLength",
+     "nested": null,
+     "loc": "src/nvidia/inc/kernel/gpu/gsp/message_queue_priv.h:57"
+    },
+    {
+     "name": "pCommandQueue",
+     "offset": 16,
+     "size": 8,
+     "type": "void *",
+     "nested": null,
+     "loc": "src/nvidia/inc/kernel/gpu/gsp/message_queue_priv.h:60"
+    },
+    {
+     "name": "pStatusQueue",
+     "offset": 24,
+     "size": 8,
+     "type": "void *",
+     "nested": null,
+     "loc": "src/nvidia/inc/kernel/gpu/gsp/message_queue_priv.h:61"
+    },
+    {
+     "name": "pRpcMsgBuf",
+     "offset": 32,
+     "size": 8,
+     "type": "rpc_message_header_v *",
+     "nested": null,
+     "loc": "src/nvidia/inc/kernel/gpu/gsp/message_queue_priv.h:62"
+    },
+    {
+     "name": "pWorkArea",
+     "offset": 40,
+     "size": 8,
+     "type": "void *",
+     "nested": null,
+     "loc": "src/nvidia/inc/kernel/gpu/gsp/message_queue_priv.h:65"
+    },
+    {
+     "name": "pCmdQueueElement",
+     "offset": 48,
+     "size": 8,
+     "type": "GSP_MSG_QUEUE_ELEMENT *",
+     "nested": null,
+     "loc": "src/nvidia/inc/kernel/gpu/gsp/message_queue_priv.h:66"
+    },
+    {
+     "name": "pMetaData",
+     "offset": 56,
+     "size": 8,
+     "type": "void *",
+     "nested": null,
+     "loc": "src/nvidia/inc/kernel/gpu/gsp/message_queue_priv.h:67"
+    },
+    {
+     "name": "hQueue",
+     "offset": 64,
+     "size": 8,
+     "type": "msgqHandle",
+     "nested": null,
+     "loc": "src/nvidia/inc/kernel/gpu/gsp/message_queue_priv.h:68"
+    },
+    {
+     "name": "txSeqNum",
+     "offset": 72,
+     "size": 4,
+     "type": "NvU32",
+     "nested": null,
+     "loc": "src/nvidia/inc/kernel/gpu/gsp/message_queue_priv.h:69"
+    },
+    {
+     "name": "rxSeqNum",
+     "offset": 76,
+     "size": 4,
+     "type": "NvU32",
+     "nested": null,
+     "loc": "src/nvidia/inc/kernel/gpu/gsp/message_queue_priv.h:70"
+    },
+    {
+     "name": "txBufferFull",
+     "offset": 80,
+     "size": 4,
+     "type": "NvU32",
+     "nested": null,
+     "loc": "src/nvidia/inc/kernel/gpu/gsp/message_queue_priv.h:71"
+    },
+    {
+     "name": "queueIdx",
+     "offset": 84,
+     "size": 4,
+     "type": "NvU32",
+     "nested": null,
+     "loc": "src/nvidia/inc/kernel/gpu/gsp/message_queue_priv.h:72"
+    }
+   ],
+   "aliases": [
+    "MESSAGE_QUEUE_INFO"
+   ]
+  },
+  "rpc_run_cpu_sequencer_v17_00": {
+   "size": 40,
+   "loc": "src/nvidia/generated/g_rpc-structures.h:1286",
+   "fields": [
+    {
+     "name": "bufferSizeDWord",
+     "offset": 0,
+     "size": 4,
+     "type": "NvU32",
+     "nested": null,
+     "loc": "src/nvidia/generated/g_rpc-structures.h:1288"
+    },
+    {
+     "name": "cmdIndex",
+     "offset": 4,
+     "size": 4,
+     "type": "NvU32",
+     "nested": null,
+     "loc": "src/nvidia/generated/g_rpc-structures.h:1289"
+    },
+    {
+     "name": "regSaveArea",
+     "offset": 8,
+     "size": 32,
+     "type": "NvU32[8]",
+     "nested": null,
+     "loc": "src/nvidia/generated/g_rpc-structures.h:1290"
+    }
+   ],
+   "aliases": []
+  },
+  "rpc_ctrl_cmd_nvlink_inband_send_data_v26_05": {
+   "size": 1028,
+   "loc": "src/nvidia/generated/g_rpc-structures.h:1608",
+   "fields": [
+    {
+     "name": "buffer",
+     "offset": 0,
+     "size": 1024,
+     "type": "NvU8[1024]",
+     "nested": null,
+     "loc": "src/nvidia/generated/g_rpc-structures.h:1610"
+    },
+    {
+     "name": "dataSize",
+     "offset": 1024,
+     "size": 4,
+     "type": "NvU32",
+     "nested": null,
+     "loc": "src/nvidia/generated/g_rpc-structures.h:1611"
+    }
+   ],
+   "aliases": []
+  },
+  "rpc_os_error_log_v17_00": {
+   "size": 268,
+   "loc": "src/nvidia/generated/g_rpc-structures.h:1329",
+   "fields": [
+    {
+     "name": "exceptType",
+     "offset": 0,
+     "size": 4,
+     "type": "NvU32",
+     "nested": null,
+     "loc": "src/nvidia/generated/g_rpc-structures.h:1331"
+    },
+    {
+     "name": "runlistId",
+     "offset": 4,
+     "size": 4,
+     "type": "NvU32",
+     "nested": null,
+     "loc": "src/nvidia/generated/g_rpc-structures.h:1332"
+    },
+    {
+     "name": "chid",
+     "offset": 8,
+     "size": 4,
+     "type": "NvU32",
+     "nested": null,
+     "loc": "src/nvidia/generated/g_rpc-structures.h:1333"
+    },
+    {
+     "name": "errString",
+     "offset": 12,
+     "size": 256,
+     "type": "char[256]",
+     "nested": null,
+     "loc": "src/nvidia/generated/g_rpc-structures.h:1334"
+    }
+   ],
+   "aliases": []
+  },
+  "rpc_post_event_v17_00": {
+   "size": 32,
+   "loc": "src/nvidia/generated/g_rpc-structures.h:1296",
+   "fields": [
+    {
+     "name": "hClient",
+     "offset": 0,
+     "size": 4,
+     "type": "NvHandle",
+     "nested": null,
+     "loc": "src/nvidia/generated/g_rpc-structures.h:1298"
+    },
+    {
+     "name": "hEvent",
+     "offset": 4,
+     "size": 4,
+     "type": "NvHandle",
+     "nested": null,
+     "loc": "src/nvidia/generated/g_rpc-structures.h:1299"
+    },
+    {
+     "name": "notifyIndex",
+     "offset": 8,
+     "size": 4,
+     "type": "NvU32",
+     "nested": null,
+     "loc": "src/nvidia/generated/g_rpc-structures.h:1300"
+    },
+    {
+     "name": "data",
+     "offset": 12,
+     "size": 4,
+     "type": "NvU32",
+     "nested": null,
+     "loc": "src/nvidia/generated/g_rpc-structures.h:1301"
+    },
+    {
+     "name": "info16",
+     "offset": 16,
+     "size": 2,
+     "type": "NvU16",
+     "nested": null,
+     "loc": "src/nvidia/generated/g_rpc-structures.h:1302"
+    },
+    {
+     "name": "status",
+     "offset": 20,
+     "size": 4,
+     "type": "NvU32",
+     "nested": null,
+     "loc": "src/nvidia/generated/g_rpc-structures.h:1303"
+    },
+    {
+     "name": "eventDataSize",
+     "offset": 24,
+     "size": 4,
+     "type": "NvU32",
+     "nested": null,
+     "loc": "src/nvidia/generated/g_rpc-structures.h:1304"
+    },
+    {
+     "name": "bNotifyList",
+     "offset": 28,
+     "size": 1,
+     "type": "NvBool",
+     "nested": null,
+     "loc": "src/nvidia/generated/g_rpc-structures.h:1305"
+    }
+   ],
+   "aliases": []
+  },
+  "rpc_gsp_rm_control_v03_00": {
+   "size": 24,
+   "loc": "src/nvidia/generated/g_rpc-structures.h:1260",
+   "fields": [
+    {
+     "name": "hClient",
+     "offset": 0,
+     "size": 4,
+     "type": "NvHandle",
+     "nested": null,
+     "loc": "src/nvidia/generated/g_rpc-structures.h:1262"
+    },
+    {
+     "name": "hObject",
+     "offset": 4,
+     "size": 4,
+     "type": "NvHandle",
+     "nested": null,
+     "loc": "src/nvidia/generated/g_rpc-structures.h:1263"
+    },
+    {
+     "name": "cmd",
+     "offset": 8,
+     "size": 4,
+     "type": "NvU32",
+     "nested": null,
+     "loc": "src/nvidia/generated/g_rpc-structures.h:1264"
+    },
+    {
+     "name": "status",
+     "offset": 12,
+     "size": 4,
+     "type": "NvU32",
+     "nested": null,
+     "loc": "src/nvidia/generated/g_rpc-structures.h:1265"
+    },
+    {
+     "name": "paramsSize",
+     "offset": 16,
+     "size": 4,
+     "type": "NvU32",
+     "nested": null,
+     "loc": "src/nvidia/generated/g_rpc-structures.h:1266"
+    },
+    {
+     "name": "flags",
+     "offset": 20,
+     "size": 4,
+     "type": "NvU32",
+     "nested": null,
+     "loc": "src/nvidia/generated/g_rpc-structures.h:1267"
+    }
+   ],
+   "aliases": []
+  },
+  "rpc_log_v03_00": {
+   "size": 8,
+   "loc": "src/nvidia/generated/g_rpc-structures.h:147",
+   "fields": [
+    {
+     "name": "level",
+     "offset": 0,
+     "size": 4,
+     "type": "NvU32",
+     "nested": null,
+     "loc": "src/nvidia/generated/g_rpc-structures.h:149"
+    },
+    {
+     "name": "log_len",
+     "offset": 4,
+     "size": 4,
+     "type": "NvU32",
+     "nested": null,
+     "loc": "src/nvidia/generated/g_rpc-structures.h:150"
+    }
+   ],
+   "aliases": []
+  },
+  "rpc_message_header_v03_00": {
+   "size": 32,
+   "loc": "src/nvidia/generated/g_rpc-message-header.h:41",
+   "fields": [
+    {
+     "name": "header_version",
+     "offset": 0,
+     "size": 4,
+     "type": "NvU32",
+     "nested": null,
+     "loc": "src/nvidia/generated/g_rpc-message-header.h:43"
+    },
+    {
+     "name": "signature",
+     "offset": 4,
+     "size": 4,
+     "type": "NvU32",
+     "nested": null,
+     "loc": "src/nvidia/generated/g_rpc-message-header.h:44"
+    },
+    {
+     "name": "length",
+     "offset": 8,
+     "size": 4,
+     "type": "NvU32",
+     "nested": null,
+     "loc": "src/nvidia/generated/g_rpc-message-header.h:45"
+    },
+    {
+     "name": "function",
+     "offset": 12,
+     "size": 4,
+     "type": "NvU32",
+     "nested": null,
+     "loc": "src/nvidia/generated/g_rpc-message-header.h:46"
+    },
+    {
+     "name": "rpc_result",
+     "offset": 16,
+     "size": 4,
+     "type": "NvU32",
+     "nested": null,
+     "loc": "src/nvidia/generated/g_rpc-message-header.h:47"
+    },
+    {
+     "name": "rpc_result_private",
+     "offset": 20,
+     "size": 4,
+     "type": "NvU32",
+     "nested": null,
+     "loc": "src/nvidia/generated/g_rpc-message-header.h:48"
+    },
+    {
+     "name": "sequence",
+     "offset": 24,
+     "size": 4,
+     "type": "NvU32",
+     "nested": null,
+     "loc": "src/nvidia/generated/g_rpc-message-header.h:49"
+    },
+    {
+     "name": "u",
+     "offset": 28,
+     "size": 4,
+     "type": "rpc_message_rpc_union_field_v",
+     "nested": null,
+     "loc": "src/nvidia/generated/g_rpc-message-header.h:50"
+    }
+   ],
+   "aliases": []
+  },
+  "GSP_MSG_QUEUE_ELEMENT": {
+   "size": 80,
+   "loc": "src/nvidia/inc/kernel/gpu/gsp/message_queue_priv.h:43",
+   "fields": [
+    {
+     "name": "authTagBuffer",
+     "offset": 0,
+     "size": 16,
+     "type": "NvU8[16]",
+     "nested": null,
+     "loc": "src/nvidia/inc/kernel/gpu/gsp/message_queue_priv.h:45"
+    },
+    {
+     "name": "aadBuffer",
+     "offset": 16,
+     "size": 16,
+     "type": "NvU8[16]",
+     "nested": null,
+     "loc": "src/nvidia/inc/kernel/gpu/gsp/message_queue_priv.h:46"
+    },
+    {
+     "name": "checkSum",
+     "offset": 32,
+     "size": 4,
+     "type": "NvU32",
+     "nested": null,
+     "loc": "src/nvidia/inc/kernel/gpu/gsp/message_queue_priv.h:47"
+    },
+    {
+     "name": "seqNum",
+     "offset": 36,
+     "size": 4,
+     "type": "NvU32",
+     "nested": null,
+     "loc": "src/nvidia/inc/kernel/gpu/gsp/message_queue_priv.h:48"
+    },
+    {
+     "name": "elemCount",
+     "offset": 40,
+     "size": 4,
+     "type": "NvU32",
+     "nested": null,
+     "loc": "src/nvidia/inc/kernel/gpu/gsp/message_queue_priv.h:49"
+    },
+    {
+     "name": "rpc",
+     "offset": 48,
+     "size": 32,
+     "type": "rpc_message_header_v",
+     "nested": "rpc_message_header_v03_00",
+     "loc": "src/nvidia/inc/kernel/gpu/gsp/message_queue_priv.h:50"
+    }
+   ],
+   "aliases": []
+  },
+  "NV2080_CTRL_NVLINK_INBAND_RECEIVED_DATA_4096_PARAMS_v17_00": {
+   "size": 4100,
+   "loc": "src/nvidia/generated/g_sdk-structures.h:718",
+   "fields": [
+    {
+     "name": "dataSize",
+     "offset": 0,
+     "size": 4,
+     "type": "NvU32",
+     "nested": null,
+     "loc": "src/nvidia/generated/g_sdk-structures.h:720"
+    },
+    {
+     "name": "data",
+     "offset": 4,
+     "size": 4096,
+     "type": "NvU8[4096]",
+     "nested": null,
+     "loc": "src/nvidia/generated/g_sdk-structures.h:721"
+    }
+   ],
+   "aliases": []
+  },
+  "NV2080_CTRL_NVLINK_INBAND_RECEIVED_DATA_2048_PARAMS_v17_00": {
+   "size": 2052,
+   "loc": "src/nvidia/generated/g_sdk-structures.h:710",
+   "fields": [
+    {
+     "name": "dataSize",
+     "offset": 0,
+     "size": 4,
+     "type": "NvU32",
+     "nested": null,
+     "loc": "src/nvidia/generated/g_sdk-structures.h:712"
+    },
+    {
+     "name": "data",
+     "offset": 4,
+     "size": 2048,
+     "type": "NvU8[2048]",
+     "nested": null,
+     "loc": "src/nvidia/generated/g_sdk-structures.h:713"
+    }
+   ],
+   "aliases": []
+  },
+  "NV2080_CTRL_NVLINK_INBAND_RECEIVED_DATA_1024_PARAMS_v17_00": {
+   "size": 1028,
+   "loc": "src/nvidia/generated/g_sdk-structures.h:702",
+   "fields": [
+    {
+     "name": "dataSize",
+     "offset": 0,
+     "size": 4,
+     "type": "NvU32",
+     "nested": null,
+     "loc": "src/nvidia/generated/g_sdk-structures.h:704"
+    },
+    {
+     "name": "data",
+     "offset": 4,
+     "size": 1024,
+     "type": "NvU8[1024]",
+     "nested": null,
+     "loc": "src/nvidia/generated/g_sdk-structures.h:705"
+    }
+   ],
+   "aliases": []
+  },
+  "NV2080_CTRL_NVLINK_INBAND_RECEIVED_DATA_512_PARAMS_v17_00": {
+   "size": 516,
+   "loc": "src/nvidia/generated/g_sdk-structures.h:694",
+   "fields": [
+    {
+     "name": "dataSize",
+     "offset": 0,
+     "size": 4,
+     "type": "NvU32",
+     "nested": null,
+     "loc": "src/nvidia/generated/g_sdk-structures.h:696"
+    },
+    {
+     "name": "data",
+     "offset": 4,
+     "size": 512,
+     "type": "NvU8[512]",
+     "nested": null,
+     "loc": "src/nvidia/generated/g_sdk-structures.h:697"
+    }
+   ],
+   "aliases": []
+  },
+  "NV2080_CTRL_NVLINK_INBAND_RECEIVED_DATA_256_PARAMS_v17_00": {
+   "size": 260,
+   "loc": "src/nvidia/generated/g_sdk-structures.h:686",
+   "fields": [
+    {
+     "name": "dataSize",
+     "offset": 0,
+     "size": 4,
+     "type": "NvU32",
+     "nested": null,
+     "loc": "src/nvidia/generated/g_sdk-structures.h:688"
+    },
+    {
+     "name": "data",
+     "offset": 4,
+     "size": 256,
+     "type": "NvU8[256]",
+     "nested": null,
+     "loc": "src/nvidia/generated/g_sdk-structures.h:689"
+    }
+   ],
+   "aliases": []
+  }
+ },
+ "macros": {
+  "RM_PAGE_SIZE": {
+   "value": 4096,
+   "loc": "src/nvidia/arch/nvalloc/unix/src/os.c:78"
+  },
+  "MSGQ_FLAGS_SWAP_RX": {
+   "value": 1,
+   "loc": "src/common/shared/msgq/msgq.c:254"
+  },
+  "MSGQ_META_MAX_ALIGN": {
+   "value": 12,
+   "loc": "src/common/shared/msgq/msgq.c:204"
+  },
+  "MSGQ_META_MIN_ALIGN": {
+   "value": 3,
+   "loc": "src/common/shared/msgq/msgq.c:203"
+  },
+  "MSGQ_MSG_SIZE_MIN": {
+   "value": 16,
+   "loc": "src/common/shared/msgq/msgq.c:197"
+  },
+  "MSGQ_VERSION": {
+   "value": 0,
+   "loc": "src/common/shared/msgq/msgq.c:236"
+  },
+  "RPC_QUEUE_COUNT": {
+   "value": 1,
+   "loc": "src/nvidia/inc/kernel/gpu/gsp/message_queue_priv.h:85"
+  },
+  "RM_PAGE_SHIFT": {
+   "value": 12,
+   "loc": "src/nvidia/arch/nvalloc/unix/src/os.c:80"
+  },
+  "GSP_MSG_QUEUE_HEADER_ALIGN": {
+   "value": 4,
+   "loc": "src/nvidia/src/kernel/gpu/gsp/message_queue_cpu.c:159"
+  },
+  "GSP_MSG_QUEUE_HEADER_SIZE": {
+   "value": 4096,
+   "loc": "src/nvidia/src/kernel/gpu/gsp/message_queue_cpu.c:57"
+  },
+  "GSP_MSG_QUEUE_ELEMENT_ALIGN": {
+   "value": 12,
+   "loc": "src/nvidia/src/kernel/gpu/gsp/message_queue_cpu.c:132"
+  },
+  "GSP_MSG_QUEUE_ALIGN": {
+   "value": 12,
+   "loc": "src/nvidia/src/kernel/gpu/gsp/message_queue_cpu.c:94"
+  },
+  "GSP_MSG_QUEUE_RPC_SIZE_MAX": {
+   "value": 65488,
+   "loc": "src/nvidia/src/kernel/gpu/gsp/kernel_gsp.c:2208"
+  },
+  "GSP_MSG_QUEUE_ELEMENT_HDR_SIZE": {
+   "value": 48,
+   "loc": "src/nvidia/src/kernel/gpu/gsp/kernel_gsp.c:2208"
+  },
+  "GSP_MSG_QUEUE_ELEMENT_SIZE_MAX": {
+   "value": 65536,
+   "loc": "src/nvidia/src/kernel/gpu/gsp/kernel_gsp.c:2208"
+  },
+  "GSP_MSG_QUEUE_ELEMENT_SIZE_MIN": {
+   "value": 4096,
+   "loc": "src/nvidia/src/kernel/gpu/gsp/kernel_gsp.c:2208"
+  }
+ },
+ "consts": {
+  "_getMsgQueueParams:defaultCommandQueueSize": {
+   "value": 262144,
+   "loc": "src/nvidia/src/kernel/gpu/gsp/message_queue_cpu.c:71"
+  },
+  "_getMsgQueueParams:defaultStatusQueueSize": {
+   "value": 262144,
+   "loc": "src/nvidia/src/kernel/gpu/gsp/message_queue_cpu.c:72"
+  }
+ },
+ "assumes": [
+  [
+   "IS_SILICON",
+   1,
+   "the driver runs on a real GPU (not an emulator or simulator), so the command queue has its default size",
+   "src/nvidia/src/kernel/gpu/gsp/message_queue_cpu.c:76"
+  ],
+  [
+   "msgqTxCreate:status",
+   1,
+   "the GSP creates the status queue like the driver's command queue (msgqTxCreate with the same msgSize and alignments, size = statusQueueSize); msgqRxLink only checks the result",
+   "src/nvidia/src/kernel/gpu/gsp/message_queue_cpu.c:155"
+  ],
+  [
+   "osReadRegistryDword",
+   1,
+   "RmGspStatusQueueSize is not set (the registry read fails), so the status queue has its default size",
+   "src/nvidia/src/kernel/gpu/gsp/message_queue_cpu.c:90"
+  ]
+ ],
+ "work_area": {
+  "alloc_size": 69864,
+  "alloc_loc": "src/nvidia/src/kernel/gpu/gsp/message_queue_cpu.c:134",
+  "cmd_queue_element_align": 4096,
+  "cmd_queue_element_loc": "src/nvidia/src/kernel/gpu/gsp/message_queue_cpu.c:143",
+  "meta_offset_from_element": 65536,
+  "meta_struct": "msgqMetadata",
+  "meta_size": 232,
+  "meta_loc": "src/nvidia/src/kernel/gpu/gsp/message_queue_cpu.c:145",
+  "stride": 4096,
+  "stride_loc": "src/nvidia/src/kernel/gpu/gsp/message_queue_cpu.c:639",
+  "meta_entry": 16,
+  "meta_entry_offset": 0,
+  "first_oob_entry_aligned": 17,
+  "first_oob_entry_worst": 16,
+  "meta_fields": [
+   {
+    "name": "pOurTxHdr",
+    "offset": 0,
+    "size": 8,
+    "type": "msgqTxHeader *",
+    "nested": null,
+    "loc": "src/common/shared/msgq/inc/msgq/msgq_priv.h:71"
+   },
+   {
+    "name": "pTheirTxHdr",
+    "offset": 8,
+    "size": 8,
+    "type": "const volatile msgqTxHeader *",
+    "nested": null,
+    "loc": "src/common/shared/msgq/inc/msgq/msgq_priv.h:72"
+   },
+   {
+    "name": "pOurRxHdr",
+    "offset": 16,
+    "size": 8,
+    "type": "msgqRxHeader *",
+    "nested": null,
+    "loc": "src/common/shared/msgq/inc/msgq/msgq_priv.h:73"
+   },
+   {
+    "name": "pTheirRxHdr",
+    "offset": 24,
+    "size": 8,
+    "type": "msgqRxHeader *",
+    "nested": null,
+    "loc": "src/common/shared/msgq/inc/msgq/msgq_priv.h:74"
+   },
+   {
+    "name": "pOurEntries",
+    "offset": 32,
+    "size": 8,
+    "type": "NvU8 *",
+    "nested": null,
+    "loc": "src/common/shared/msgq/inc/msgq/msgq_priv.h:76"
+   },
+   {
+    "name": "pTheirEntries",
+    "offset": 40,
+    "size": 8,
+    "type": "const NvU8 *",
+    "nested": null,
+    "loc": "src/common/shared/msgq/inc/msgq/msgq_priv.h:77"
+   },
+   {
+    "name": "pReadIncoming",
+    "offset": 48,
+    "size": 8,
+    "type": "const volatile NvU32 *",
+    "nested": null,
+    "loc": "src/common/shared/msgq/inc/msgq/msgq_priv.h:80"
+   },
+   {
+    "name": "pWriteIncoming",
+    "offset": 56,
+    "size": 8,
+    "type": "const volatile NvU32 *",
+    "nested": null,
+    "loc": "src/common/shared/msgq/inc/msgq/msgq_priv.h:81"
+   },
+   {
+    "name": "pReadOutgoing",
+    "offset": 64,
+    "size": 8,
+    "type": "NvU32 *",
+    "nested": null,
+    "loc": "src/common/shared/msgq/inc/msgq/msgq_priv.h:82"
+   },
+   {
+    "name": "pWriteOutgoing",
+    "offset": 72,
+    "size": 8,
+    "type": "NvU32 *",
+    "nested": null,
+    "loc": "src/common/shared/msgq/inc/msgq/msgq_priv.h:83"
+   },
+   {
+    "name": "tx.version",
+    "offset": 80,
+    "size": 4,
+    "type": "NvU32",
+    "nested": null,
+    "loc": "src/common/shared/msgq/inc/msgq/msgq_priv.h:51"
+   },
+   {
+    "name": "tx.size",
+    "offset": 84,
+    "size": 4,
+    "type": "NvU32",
+    "nested": null,
+    "loc": "src/common/shared/msgq/inc/msgq/msgq_priv.h:52"
+   },
+   {
+    "name": "tx.msgSize",
+    "offset": 88,
+    "size": 4,
+    "type": "NvU32",
+    "nested": null,
+    "loc": "src/common/shared/msgq/inc/msgq/msgq_priv.h:53"
+   },
+   {
+    "name": "tx.msgCount",
+    "offset": 92,
+    "size": 4,
+    "type": "NvU32",
+    "nested": null,
+    "loc": "src/common/shared/msgq/inc/msgq/msgq_priv.h:54"
+   },
+   {
+    "name": "tx.writePtr",
+    "offset": 96,
+    "size": 4,
+    "type": "NvU32",
+    "nested": null,
+    "loc": "src/common/shared/msgq/inc/msgq/msgq_priv.h:55"
+   },
+   {
+    "name": "tx.flags",
+    "offset": 100,
+    "size": 4,
+    "type": "NvU32",
+    "nested": null,
+    "loc": "src/common/shared/msgq/inc/msgq/msgq_priv.h:56"
+   },
+   {
+    "name": "tx.rxHdrOff",
+    "offset": 104,
+    "size": 4,
+    "type": "NvU32",
+    "nested": null,
+    "loc": "src/common/shared/msgq/inc/msgq/msgq_priv.h:57"
+   },
+   {
+    "name": "tx.entryOff",
+    "offset": 108,
+    "size": 4,
+    "type": "NvU32",
+    "nested": null,
+    "loc": "src/common/shared/msgq/inc/msgq/msgq_priv.h:58"
+   },
+   {
+    "name": "txReadPtr",
+    "offset": 112,
+    "size": 4,
+    "type": "NvU32",
+    "nested": null,
+    "loc": "src/common/shared/msgq/inc/msgq/msgq_priv.h:87"
+   },
+   {
+    "name": "txFree",
+    "offset": 116,
+    "size": 4,
+    "type": "NvU32",
+    "nested": null,
+    "loc": "src/common/shared/msgq/inc/msgq/msgq_priv.h:88"
+   },
+   {
+    "name": "txLinked",
+    "offset": 120,
+    "size": 1,
+    "type": "NvBool",
+    "nested": null,
+    "loc": "src/common/shared/msgq/inc/msgq/msgq_priv.h:89"
+   },
+   {
+    "name": "rx.version",
+    "offset": 124,
+    "size": 4,
+    "type": "NvU32",
+    "nested": null,
+    "loc": "src/common/shared/msgq/inc/msgq/msgq_priv.h:51"
+   },
+   {
+    "name": "rx.size",
+    "offset": 128,
+    "size": 4,
+    "type": "NvU32",
+    "nested": null,
+    "loc": "src/common/shared/msgq/inc/msgq/msgq_priv.h:52"
+   },
+   {
+    "name": "rx.msgSize",
+    "offset": 132,
+    "size": 4,
+    "type": "NvU32",
+    "nested": null,
+    "loc": "src/common/shared/msgq/inc/msgq/msgq_priv.h:53"
+   },
+   {
+    "name": "rx.msgCount",
+    "offset": 136,
+    "size": 4,
+    "type": "NvU32",
+    "nested": null,
+    "loc": "src/common/shared/msgq/inc/msgq/msgq_priv.h:54"
+   },
+   {
+    "name": "rx.writePtr",
+    "offset": 140,
+    "size": 4,
+    "type": "NvU32",
+    "nested": null,
+    "loc": "src/common/shared/msgq/inc/msgq/msgq_priv.h:55"
+   },
+   {
+    "name": "rx.flags",
+    "offset": 144,
+    "size": 4,
+    "type": "NvU32",
+    "nested": null,
+    "loc": "src/common/shared/msgq/inc/msgq/msgq_priv.h:56"
+   },
+   {
+    "name": "rx.rxHdrOff",
+    "offset": 148,
+    "size": 4,
+    "type": "NvU32",
+    "nested": null,
+    "loc": "src/common/shared/msgq/inc/msgq/msgq_priv.h:57"
+   },
+   {
+    "name": "rx.entryOff",
+    "offset": 152,
+    "size": 4,
+    "type": "NvU32",
+    "nested": null,
+    "loc": "src/common/shared/msgq/inc/msgq/msgq_priv.h:58"
+   },
+   {
+    "name": "rxReadPtr",
+    "offset": 156,
+    "size": 4,
+    "type": "NvU32",
+    "nested": null,
+    "loc": "src/common/shared/msgq/inc/msgq/msgq_priv.h:93"
+   },
+   {
+    "name": "rxAvail",
+    "offset": 160,
+    "size": 4,
+    "type": "NvU32",
+    "nested": null,
+    "loc": "src/common/shared/msgq/inc/msgq/msgq_priv.h:94"
+   },
+   {
+    "name": "rxLinked",
+    "offset": 164,
+    "size": 1,
+    "type": "NvBool",
+    "nested": null,
+    "loc": "src/common/shared/msgq/inc/msgq/msgq_priv.h:95"
+   },
+   {
+    "name": "rxSwapped",
+    "offset": 165,
+    "size": 1,
+    "type": "NvBool",
+    "nested": null,
+    "loc": "src/common/shared/msgq/inc/msgq/msgq_priv.h:98"
+   },
+   {
+    "name": "fcnNotify",
+    "offset": 168,
+    "size": 8,
+    "type": "msgqFcnNotifyRemote",
+    "nested": null,
+    "loc": "src/common/shared/msgq/inc/msgq/msgq_priv.h:101"
+   },
+   {
+    "name": "fcnNotifyArg",
+    "offset": 176,
+    "size": 8,
+    "type": "void *",
+    "nested": null,
+    "loc": "src/common/shared/msgq/inc/msgq/msgq_priv.h:102"
+   },
+   {
+    "name": "fcnBackendRw",
+    "offset": 184,
+    "size": 8,
+    "type": "msgqFcnBackendRw",
+    "nested": null,
+    "loc": "src/common/shared/msgq/inc/msgq/msgq_priv.h:103"
+   },
+   {
+    "name": "fcnBackendRwArg",
+    "offset": 192,
+    "size": 8,
+    "type": "void *",
+    "nested": null,
+    "loc": "src/common/shared/msgq/inc/msgq/msgq_priv.h:104"
+   },
+   {
+    "name": "fcnInvalidate",
+    "offset": 200,
+    "size": 8,
+    "type": "msgqFcnCacheOp",
+    "nested": null,
+    "loc": "src/common/shared/msgq/inc/msgq/msgq_priv.h:105"
+   },
+   {
+    "name": "fcnFlush",
+    "offset": 208,
+    "size": 8,
+    "type": "msgqFcnCacheOp",
+    "nested": null,
+    "loc": "src/common/shared/msgq/inc/msgq/msgq_priv.h:106"
+   },
+   {
+    "name": "fcnZero",
+    "offset": 216,
+    "size": 8,
+    "type": "msgqFcnCacheOp",
+    "nested": null,
+    "loc": "src/common/shared/msgq/inc/msgq/msgq_priv.h:107"
+   },
+   {
+    "name": "fcnBarrier",
+    "offset": 224,
+    "size": 8,
+    "type": "msgqFcnBarrier",
+    "nested": null,
+    "loc": "src/common/shared/msgq/inc/msgq/msgq_priv.h:108"
+   }
+  ]
+ },
+ "shared_buffer": {
+  "command_queue_size": 262144,
+  "command_queue_size_loc": "src/nvidia/src/kernel/gpu/gsp/message_queue_cpu.c:78",
+  "status_queue_size": 262144,
+  "status_queue_size_loc": "src/nvidia/src/kernel/gpu/gsp/message_queue_cpu.c:99",
+  "page_table_entries": 129,
+  "page_table_size": 4096,
+  "page_table_loc": "src/nvidia/src/kernel/gpu/gsp/message_queue_cpu.c:117",
+  "total": 528384,
+  "total_loc": "src/nvidia/src/kernel/gpu/gsp/message_queue_cpu.c:222",
+  "header_loc": "src/common/shared/msgq/msgq.c:227",
+  "command_queue": {
+   "offset": 4096,
+   "size": 262144,
+   "tx_header": 4096,
+   "rx_header": 4128,
+   "entries": 8192,
+   "msg_size": 4096,
+   "msg_count": 63,
+   "rx_hdr_off": 32,
+   "entry_off": 4096
+  },
+  "status_queue": {
+   "offset": 266240,
+   "size": 262144,
+   "tx_header": 266240,
+   "rx_header": 266272,
+   "entries": 270336,
+   "msg_size": 4096,
+   "msg_count": 63,
+   "rx_hdr_off": 32,
+   "entry_off": 4096
+  },
+  "carve_loc": {
+   "pCommandQueue": "src/nvidia/src/kernel/gpu/gsp/message_queue_cpu.c:279",
+   "pStatusQueue": "src/nvidia/src/kernel/gpu/gsp/message_queue_cpu.c:282"
+  },
+  "tx_fields": [
+   {
+    "name": "version",
+    "offset": 0,
+    "size": 4,
+    "type": "NvU32",
+    "nested": null,
+    "loc": "src/common/shared/msgq/inc/msgq/msgq_priv.h:51"
+   },
+   {
+    "name": "size",
+    "offset": 4,
+    "size": 4,
+    "type": "NvU32",
+    "nested": null,
+    "loc": "src/common/shared/msgq/inc/msgq/msgq_priv.h:52"
+   },
+   {
+    "name": "msgSize",
+    "offset": 8,
+    "size": 4,
+    "type": "NvU32",
+    "nested": null,
+    "loc": "src/common/shared/msgq/inc/msgq/msgq_priv.h:53"
+   },
+   {
+    "name": "msgCount",
+    "offset": 12,
+    "size": 4,
+    "type": "NvU32",
+    "nested": null,
+    "loc": "src/common/shared/msgq/inc/msgq/msgq_priv.h:54"
+   },
+   {
+    "name": "writePtr",
+    "offset": 16,
+    "size": 4,
+    "type": "NvU32",
+    "nested": null,
+    "loc": "src/common/shared/msgq/inc/msgq/msgq_priv.h:55"
+   },
+   {
+    "name": "flags",
+    "offset": 20,
+    "size": 4,
+    "type": "NvU32",
+    "nested": null,
+    "loc": "src/common/shared/msgq/inc/msgq/msgq_priv.h:56"
+   },
+   {
+    "name": "rxHdrOff",
+    "offset": 24,
+    "size": 4,
+    "type": "NvU32",
+    "nested": null,
+    "loc": "src/common/shared/msgq/inc/msgq/msgq_priv.h:57"
+   },
+   {
+    "name": "entryOff",
+    "offset": 28,
+    "size": 4,
+    "type": "NvU32",
+    "nested": null,
+    "loc": "src/common/shared/msgq/inc/msgq/msgq_priv.h:58"
+   }
+  ]
+ }
+}
