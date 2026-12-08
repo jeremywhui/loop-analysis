@@ -10,8 +10,9 @@
 #   DRIVER_SRC  open-gpu-kernel-modules checkout; only needed when $DB does not exist yet
 #   FLOWS       flows to run     (default: Queue,Notify,Rpc)
 #
-# Writes gates-out/<Flow>.{bqrs,json}, gates-out/run.log and gates/ (seeds.json,
-# summary.md, summary.json, <Flow>/<n>.smt2).
+# Writes gates-out/<Flow>.{bqrs,json}, gates-out/Layout.{bqrs,json}, gates-out/run.log
+# and gates/ (seeds.json, summary.md, summary.json, <Flow>/<n>.smt2, layout.json,
+# layout.md).
 set -euo pipefail
 ROOT=$(cd "$(dirname "$0")" && pwd)
 cd "$ROOT"
@@ -54,4 +55,11 @@ done
 # 3. Z3
 log "gen_gates.py --flows $FLOWS $*"
 "$PYTHON" gen_gates.py --flows "$FLOWS" "$@"
-log "done: gates/summary.md, gates/seeds.json"
+
+# 4. Layout: queue structs plus every sink-field struct in the new seeds.json
+log "layout"
+"$PYTHON" gen_layout.py names
+"$CODEQL" query run --database="$DB" --output=gates-out/Layout.bqrs codeql-gsp/Layout.ql >>gates-out/run.log 2>&1
+"$CODEQL" bqrs decode --format=json --output=gates-out/Layout.json gates-out/Layout.bqrs
+"$PYTHON" gen_layout.py
+log "done: gates/summary.md, gates/seeds.json, gates/layout.md"
